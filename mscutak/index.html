@@ -442,6 +442,7 @@ footer a{color:var(--sea)}
       <span class="brand-by">az Atlasz Travel<br>hajós utazásai</span>
     </a>
     <nav class="nav" aria-label="Főmenü">
+      <a href="#csoportos">Csoportos utak</a>
       <a href="#ajanlatok">Hajóutak</a>
       <a href="#kikotok">Témák</a>
       <a href="#csaladi">Családoknak</a>
@@ -487,6 +488,42 @@ footer a{color:var(--sea)}
   </div>
 </div>
 
+<style>
+/* ===== Csoportos hajóutak: kiemelt rész ===== */
+.grp{background:linear-gradient(180deg,#fff 0,var(--sky) 22%,var(--sky));padding:clamp(56px,7vw,88px) 0 clamp(56px,7vw,84px);scroll-margin-top:60px}
+.grp[hidden]{display:none}
+.grp h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;letter-spacing:-.02em}
+.gfeat{display:grid;grid-template-columns:1.12fr 1fr;margin-top:30px;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 0 0 2px var(--mag),0 34px 60px -38px rgba(14,42,71,.65)}
+.gimg{position:relative;min-height:340px;background:#8fa6b5}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gbody{padding:30px 32px 28px;display:flex;flex-direction:column}
+.gbody h3{font:700 clamp(25px,2.7vw,34px)/1.16 var(--serif);color:var(--navy);margin:0;text-wrap:balance}
+.gwhen{margin:10px 0 0;font-size:16px;color:var(--ink)}
+.gisl{margin:4px 0 0;font-size:15px;color:var(--ink2);line-height:1.45}
+.glist{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:15px}
+.glist li,.gtick li{position:relative;padding-left:24px;line-height:1.4}
+.glist li::before,.gtick li::before{content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800}
+.gprices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 0}
+.gprices>span{background:var(--mag-soft);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink2)}
+.gprices b{display:block;font:800 26px/1.15 var(--sans);color:var(--mag-dark);letter-spacing:-.02em;white-space:nowrap}
+.gprices .ft{display:block;font-size:13.5px;font-weight:600;color:var(--navy)}
+.gfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding-top:20px}
+.gdep{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.35}
+.gfeat:hover .cgo{background:var(--mag-dark)}
+.gsub{font:700 24px/1.25 var(--serif);color:var(--navy);margin:44px 0 18px}
+.gtick{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px;color:var(--ink)}
+@media (max-width:900px){.gfeat{grid-template-columns:minmax(0,1fr)}.gimg{min-height:0;aspect-ratio:16/10}}
+@media (max-width:560px){.gbody{padding:22px 18px 20px}.glist{grid-template-columns:minmax(0,1fr)}.gprices{gap:8px}.gprices>span{padding:10px 11px}.gprices b{font-size:22px}.gfoot{flex-direction:column;align-items:stretch}.gfoot .cgo{text-align:center}.gsub{margin-top:34px}}
+</style>
+<section class="grp" id="csoportos" hidden>
+  <div class="wrap">
+    <div class="sec-head"><h2>Csoportos hajóutak</h2><p>Magyar csoportkísérővel Budapestről, és előre összeállított csomagajánlatok egy áron.</p></div>
+    <div id="grpFeat"></div>
+    <h3 class="gsub" id="grpSub">Csomagajánlatok</h3>
+    <div class="grid3" id="grpList"></div>
+  </div>
+</section>
+
 <div class="offers" id="ajanlatok">
   <div class="wrap">
     <div class="sec-head" id="kikotok"><h2>Milyen hajóútra vágysz?</h2><p>Válassz témát, és mutatjuk az útvonalakat, az időpontokat és az aktuális kabinárakat.</p></div>
@@ -526,7 +563,7 @@ footer a{color:var(--sea)}
   </div>
   <div class="facts-bar"><div class="wrap facts" id="dFacts"></div></div>
   <div class="wrap dvar" id="dVar" hidden><label for="dVarSel">Indulási kikötő és útvonal</label><select id="dVarSel"></select></div>
-  <div class="wrap"><div class="dhelp"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>A repülőjegy, a transzfer és a további napokra szóló szállás foglalásában is tudunk segíteni.</span></div></div>
+  <div class="wrap"><div class="dhelp"><svg aria-hidden="true"><use href="#i-plane"/></svg><span id="dHelp">A repülőjegy, a transzfer és a további napokra szóló szállás foglalásában is tudunk segíteni.</span></div></div>
 
   <div class="wrap"><div class="pkg" id="dPkg" hidden></div></div>
 
@@ -581,14 +618,15 @@ footer a{color:var(--sea)}
         <figure class="ship-fig" id="dShipFig"><div class="ship-box"><img id="dShip" alt="" loading="lazy"></div><figcaption id="dCred" hidden></figcaption></figure>
         <h2 id="dShipName"></h2>
         <div id="dShipText"></div>
+        <h3 id="dInclH" hidden style="font:700 22px/1.3 var(--serif);color:var(--navy);margin:26px 0 0"></h3>
         <ul class="incl" id="dIncl"></ul>
       </div>
       <div>
         <h2>Amit még elintézünk, ha igényled</h2>
         <p class="muted" style="margin:12px 0 0;max-width:52ch">Ezek nem részei az utazási szerződésnek: külön szolgáltatásként segítünk az intézésükben.</p>
         <ul class="extras">
-          <li><svg aria-hidden="true"><use href="#i-plane"/></svg><b>Repülőjegy</b>Budapestről, Bécsből vagy Pozsonyból, a hajó indulásához igazítva.</li>
-          <li><svg aria-hidden="true"><use href="#i-bus"/></svg><b>Transzfer</b>A repülőtérről a kikötőbe és vissza.</li>
+          <li data-fly><svg aria-hidden="true"><use href="#i-plane"/></svg><b>Repülőjegy</b>Budapestről, Bécsből vagy Pozsonyból, a hajó indulásához igazítva.</li>
+          <li data-fly><svg aria-hidden="true"><use href="#i-bus"/></svg><b>Transzfer</b>A repülőtérről a kikötőbe és vissza.</li>
           <li><svg aria-hidden="true"><use href="#i-bed"/></svg><b>Szállás további napokra</b>Ha korábban érkeznél vagy tovább maradnál, szállást is foglalunk.</li>
         </ul>
       </div>
@@ -612,14 +650,14 @@ footer a{color:var(--sea)}
           <fieldset class="full">
             <legend>Ezeket is kérem az ajánlatba</legend>
             <div class="checks">
-              <label><input type="checkbox" name="extra[]" value="Repülőjegy"> Repülőjegy</label>
-              <label><input type="checkbox" name="extra[]" value="Transzfer"> Transzfer</label>
+              <label data-fly><input type="checkbox" name="extra[]" value="Repülőjegy"> Repülőjegy</label>
+              <label data-fly><input type="checkbox" name="extra[]" value="Transzfer"> Transzfer</label>
               <label><input type="checkbox" name="extra[]" value="Szállás további napokra"> Szállás további napokra</label>
               <label><input type="checkbox" name="extra[]" value="Utasbiztosítás"> Utasbiztosítás</label>
               <label><input type="checkbox" name="extra[]" value="Storno biztosítás"> Storno biztosítás</label>
             </div>
           </fieldset>
-          <label class="f"><span>Honnan repülnél? <span class="opt">(ha kérsz repülőjegyet)</span></span>
+          <label class="f" data-fly><span>Honnan repülnél? <span class="opt">(ha kérsz repülőjegyet)</span></span>
             <select name="repuloter"><option value="">Mindegy</option><option>Budapest</option><option>Bécs</option><option>Pozsony</option></select></label>
           <label class="f">Fizetési mód
             <select name="fizetes"><option>Banki átutalás</option><option>Qvik</option><option>Készpénz az irodában</option><option>Revolut</option><option>Bankkártya</option></select></label>
@@ -1313,7 +1351,7 @@ function renderList(){
     THEMES.forEach(t=>{const l=list.filter(c=>regionOf(c)===t[0]);if(!l.length)return;
       const r=document.createElement("section");r.className="theme"+(l.length<2?" one":"");r.id="tema-"+t[0];
       const p=document.createElement("div");p.className="tpanel";p.innerHTML=panel(t,l);r.appendChild(p);
-      l.slice(0,2).forEach(c=>r.appendChild(card(c)));box.appendChild(r)});
+      l.sort((a,b)=>!!b.top-!!a.top);l.slice(0,2).forEach(c=>r.appendChild(card(c)));box.appendChild(r)});
     return;
   }
   $("more").hidden=list.length<=state.limit;$("moreBtn").textContent=`További ${list.length-state.limit} hajóút`;
@@ -1327,13 +1365,13 @@ function card(c){
     a.className="ccard";a.href="#"+c.id;if(c===state.cruise||c.grp&&state.cruise&&c.grp===state.cruise.grp)a.setAttribute("aria-current","true");
     const others=c.sailings.length-1;
     const kab=c.cabins.filter(k=>SHORTCAB[k.id]&&k.id!=="terrace"&&k.id!=="yachtclub"&&k.fixed==null).slice(0,4);
-    a.innerHTML=`<div class="cimg"><img src="${cover(c,760,475)}" alt="" loading="lazy">${c.pkg||c.ribbon?`<span class="ny-ribbon">${c.id==="toscana"?"MyDrinks italcsomaggal":c.pkg?"Repülős csomag is":c.ribbon}</span>`:""}<span class="nights">${c.nights} éj</span></div>
+    a.innerHTML=`<div class="cimg"><img src="${cover(c,760,475)}" alt="" loading="lazy">${c.pkg||c.ribbon?`<span class="ny-ribbon">${c.id==="toscana"?"MyDrinks italcsomaggal":c.group?c.ribbon:c.pkg?"Repülős csomag is":c.ribbon}</span>`:""}<span class="nights">${c.nights} éj</span></div>
       <div class="cbody"><div class="ctitle">${routeName(c)}</div>
       <div class="cdate">${longDate(s)}${others?`, és még ${others} időpont`:""}</div>
-      <div class="cship">Indulás: ${c.port} · ${c.ship}</div>${grpOf(c).length>1?`<div class="cvar">${(p=>p.length>1?`Választható indulás: ${p.map(x=>x.split(" (")[0]).join(", ")}`:`${grpOf(c).length} útvonalváltozat`)([...new Set(grpOf(c).map(x=>x.port))])}</div>`:""}
+      <div class="cship">Indulás: ${c.start||c.port} · ${c.ship}</div>${grpOf(c).length>1?`<div class="cvar">${(p=>p.length>1?`Választható indulás: ${p.map(x=>x.split(" (")[0]).join(", ")}`:`${grpOf(c).length} útvonalváltozat`)([...new Set(grpOf(c).map(x=>x.port))])}</div>`:""}
       ${kab.length>1&&mp!=null?`<div class="ckab" style="grid-template-columns:repeat(${kab.length},minmax(0,1fr))">${kab.map(k=>{const p=kPrice(k,s),so=(s.soldout||[]).includes(k.id);return `<span>${SHORTCAB[k.id]}${so?'<b class="no">elfogyott</b>':p?`<b>${eur(p)}</b>${ftl(p,"kft")}`:'<b class="no">kérésre</b>'}</span>`}).join("")}</div>`:""}
       ${tipOk(c)?`<div class="ctip">${TIP}</div>`:""}
-      <div class="chelp"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>${HELP}</span></div>
+      <div class="chelp"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>${c.help||HELP}</span></div>
       <div class="cfoot"><span class="cfrom">${mp?`személyenként<b>${eur(mp)}-tól</b>${ftl(mp)}`:pf?`csomagár személyenként<b>${pfmt(pf)}</b>repülővel együtt`:"<b>Ár kérésre</b>"}</span><span class="cgo">Megnézem</span></div></div>`;
     a.onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();selectCruise(c);history.replaceState(null,"","#"+c.id);$("hajout").scrollIntoView({behavior:calm()})};
     return a;
@@ -1366,10 +1404,13 @@ function renderDetail(){
   $("dFrom").innerHTML=best?(best.was?`<s class="was">${eur(best.was)}</s>`:"")+eur(minP(best))+ftl(minP(best),"ft big"):c.pkgFrom?pfmt(c.pkgFrom):"Ár kérésre";
   if(best){const b=pd(best.dep);$("dFromDate").textContent=`-tól, ${b.y}. ${MONTHS[b.m-1]} ${b.d}-i indulással`;}
   else if(c.pkgFrom){const b=pd(c.sailings[0].dep);$("dFromDate").textContent=`csomagár repülővel, ${b.y}. ${MONTHS[b.m-1]} ${b.d}-i indulással`;}
+  $("dHelp").textContent=c.helpLong||c.help||HELP;
+  /* csoportos út: a repülőjegy és a transzfer benne van az árban, ezért ezeket nem ajánljuk külön */
+  document.querySelectorAll("[data-fly]").forEach(x=>{x.hidden=!!c.group;x.style.display=c.group?"none":"";if(c.group)x.querySelectorAll("input,select").forEach(y=>y.type==="checkbox"?y.checked=false:y.value="")});
   shipPhoto(c);
   renderMap(c);
   const months=[...new Set(c.sailings.map(s=>pd(s.dep).m))];
-  $("dFacts").innerHTML=`<span><b>${c.nights} éj</b> / ${c.nights+1} nap</span><span>Indulás: <b>${c.port}, ${c.weekday}</b></span><span><b>${c.sailings.length} időpont</b> ${rangeTxt(c)}</span><span><b>${c.cabins.length} kabintípus</b></span><span>Hajó: <b>${c.ship}</b></span>`;
+  $("dFacts").innerHTML=`<span><b>${c.nights} éj</b> / ${c.nights+1} nap</span><span>Indulás: <b>${c.start||c.port}, ${c.weekday}</b></span><span><b>${c.sailings.length} időpont</b> ${rangeTxt(c)}</span><span><b>${c.cabins.length} kabintípus</b></span><span>Hajó: <b>${c.ship}</b></span>`;
   {const v=grpOf(c);$("dVar").hidden=v.length<2;$("dVarSel").innerHTML=v.map(x=>`<option value="${x.id}" ${x===c?"selected":""}>${x.port}${x.nights!==c.nights||/^wa-ocean/.test(x.grp||"")?`, ${x.nights} éj, érkezés: ${x.ports[x.ports.length-1]}`:x.id==="wa-uwy4"?", érkezés: Nápoly":""} · ${varDates(x)} · ${eur(cruiseMin(x))}-tól</option>`).join("");$("dVarSel").onchange=e=>{const n=CRUISES.find(x=>x.id===e.target.value);if(n){selectCruise(n);history.replaceState(null,"","#"+n.id)}}}
   $("dateDesc").textContent=c.dateDesc||`Minden út ${c.weekday} indul ${c.fromPort}, és egy hét múlva reggel ér vissza.`;
 
@@ -1429,6 +1470,7 @@ function renderDetail(){
   $("days").innerHTML=c.itin.map(d=>`<li class="day ${d.cls||""}"><span class="dn">${d.day}.</span><div class="port">${portPic(d)?`<img class="dimg" src="${portPic(d)}" alt="" loading="lazy">`:'<span class="dimg sea"></span>'}<span>${d.port}<small>${d.note}</small></span></div><span class="time">${d.time}</span></li>`).join("");
   $("dShipName").textContent=theShip(c);
   $("dShipText").innerHTML=c.shipText.map(p=>`<p>${p}</p>`).join("");
+  $("dInclH").hidden=!c.inclTitle;$("dInclH").textContent=c.inclTitle||"";
   $("dIncl").innerHTML=c.incl.length?c.incl.map(i=>`<li>${i}</li>`).join(""):"";
 
   // űrlap
@@ -1449,7 +1491,7 @@ renderFilters();fromHash(true);
 fetch("arak.php",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!Array.isArray(j.cruises))return;
   j.cruises.forEach(u=>{const c=CRUISES.find(x=>x.id===u.id);if(c&&Array.isArray(u.sailings)&&u.sailings.length)c.sailings=u.sailings});
-  dropPast();renderFilters();renderList();selectCruise(state.cruise);window.__nySetFrom&&window.__nySetFrom();
+  dropPast();typeof renderGroups==="function"&&renderGroups();renderFilters();renderList();selectCruise(state.cruise);window.__nySetFrom&&window.__nySetFrom();
 }).catch(()=>{});
 
 // ===== családi ajánlatkérő =====
@@ -1907,7 +1949,86 @@ Object.assign(MAPS,{"sinfonia-bcn":{"land":"M85.6,238.1L87.0,238.0L87.0,237.3L84
   });
 })();
 
-dropPast();state.cruise=null;renderFilters();renderFamForm();fromHash(true);if(window.__nySetFrom)window.__nySetFrom();
+/* ===== CSOPORTOS HAJÓÚT: Kanári-szigetek és Madeira, 2027. dec. 4–12., Budapestről, csoportkísérővel ===== */
+(function(){
+  if(CRUISES.some(c=>c.id==="kanari-csoport"))return;
+  const e=CRUISES.find(c=>c.id==="euribia")||CRUISES.find(c=>c.ship==="MSC Euribia");if(!e)return;
+  const F={"TCI": "img/beagyazott-de6ca083349b.jpg", "FUE": "img/beagyazott-4a3c14f22648.jpg", "FNC": "img/beagyazott-8c835ab1087e.jpg", "ACE": "img/beagyazott-b24f210d714f.jpg", "LPA": "img/beagyazott-ff61d6bac82c.jpg", "SPC": "img/beagyazott-f25bdd6a7576.jpg"};
+  const NOTE="Az árban: repülőjegy Budapestről, transzfer, magyar csoportkísérő, kötelező borravaló, kikötői illeték és 1 éjszaka szállás Tenerifén.";
+  const cab=(id,name,price)=>{const b=e.cabins.find(k=>k.id===id);return{id,img:b.img,name,text:b.text,feats:b.feats,note:NOTE}};
+  const KEDV=Date.now()<new Date("2027-02-01T00:00:00+01:00"); /* az előleges foglalás felirata január 31. után magától eltűnik */
+  CRUISES.push({
+    id:"kanari-csoport", group:true, top:true, ship:"MSC Euribia", port:"Tenerife", start:"Budapest, repülővel", fromPort:"Tenerifén", nights:8, weekday:"szombaton",
+    ribbon:"Csoportos út Budapestről",
+    help:"Repülőjeggyel, transzferrel, magyar csoportkísérővel és 1 éjszaka tenerifei szállással együtt.",
+    helpLong:"Az árban: repülőjegy Budapestről, transzfer, magyar csoportkísérő, teljes ellátás a hajón, kötelező borravaló, kikötői illeték és 1 éjszaka szállás Tenerifén reggelivel."+(KEDV?" Foglalás 10% előleggel 2027. január 31-ig.":""),
+    depText:KEDV?"Foglalás 10% előleggel 2027. január 31-ig":"",
+    ports:["Tenerife","Fuerteventura","Madeira","Lanzarote","Gran Canaria","La Palma"],
+    sub:"Budapestről indulsz, és hat sziget vár: 9 nap / 8 éjszaka repülőjeggyel és magyar csoportkísérővel, az MSC Euribia fedélzetén. Este még az egyik sziget, reggel már a másik.",
+    dateDesc:"Indulás Budapestről 2027. december 4-én, szombaton. Az első éjszakát tenerifei szállodában töltitek, reggelivel. A hajó december 5-én 23:00-kor indul, és december 12-én reggel 7-kor ér vissza Tenerifére.",
+    img:"img/beagyazott-2adcc0fe6bd5.jpg", map:"",
+    shipText:e.shipText, inclTitle:"A csomag tartalma:",
+    incl:["Repülőjegy Budapestről","Transzfer","Magyar csoportkísérő az egész úton","Kötelező borravaló és kikötői illeték","1 éjszaka szállás Tenerifén reggelivel","Magyar nyelvű fakultatív programlehetőségek",...e.incl],
+    cabins:[cab("interior","Belső kabin"),cab("balcony","Balkonos kabin")],
+    itin:[
+      {day:"1",port:"Budapest – Tenerife",note:"Repülés magyar csoportkísérővel, majd 1 éjszaka szállodában, reggelivel",time:"dec. 4.",cls:"home",img:F.TCI},
+      {day:"2",port:"Santa Cruz de Tenerife, Tenerife",note:"Beszállás, innen indul a hajó",time:"indulás 23:00",img:F.TCI},
+      {day:"3",port:"Puerto del Rosario, Fuerteventura",note:"Türkiz öböl, aranyló homok",time:"09:00 – 17:00",img:F.FUE},
+      {day:"4",port:"Funchal, Madeira",note:"Az örök tavasz szigete",time:"10:00 – 20:00",img:F.FNC},
+      {day:"5",port:"Tengeri nap",note:"Egy nap csak a tengeré",time:"",cls:"sea-day"},
+      {day:"6",port:"Arrecife, Lanzarote",note:"Vulkánok, kráterek, vad óceán",time:"08:00 – 18:00",img:F.ACE},
+      {day:"7",port:"Las Palmas, Gran Canaria",note:"Óváros a katedrálissal, magyar nyelvű fakultatív programokkal",time:"07:00 – 19:00",img:F.LPA},
+      {day:"8",port:"Santa Cruz de La Palma, La Palma",note:"Sziklák, barlangok, óceán",time:"08:00 – 18:00",img:F.SPC},
+      {day:"9",port:"Santa Cruz de Tenerife, Tenerife",note:"Kiszállás és hazautazás Budapestre",time:"érkezés 07:00",cls:"home",img:F.TCI}
+    ],
+    sailings:[{dep:"2027-12-04",ret:"2027-12-12",prices:{interior:1499,balcony:1799}}]
+  });
+  THEME_OF["kanari-csoport"]="kanari";
+  MAPS["kanari-csoport"]={land:"M83.9,236.9L81.6,239.7L77.5,239.6L77.8,241.0L81.7,242.3L84.3,244.3L87.9,237.3L86.0,235.8ZM110.2,220.8L108.4,221.3L107.4,222.7L107.2,225.7L108.4,227.6L111.3,228.9L115.5,226.4L116.0,225.6L115.4,223.8ZM125.4,213.8L122.7,215.2L125.1,219.0L125.8,221.7L131.2,229.8L134.7,228.5L135.9,228.7L139.8,224.3L142.8,216.9L142.8,214.2L147.3,209.7L151.1,207.5L151.3,206.3L144.2,206.3L143.9,207.1L140.9,208.4L137.3,212.4L127.5,214.8ZM90.8,194.9L89.3,195.5L86.7,194.7L83.6,197.7L83.5,199.0L87.9,207.5L88.4,210.3L89.5,211.1L92.2,206.1L92.7,204.3L92.1,202.0L93.6,199.8L92.1,195.7ZM122.5,27.4L117.1,28.5L112.9,26.0L110.5,28.5L110.9,30.0L113.1,32.4L120.5,35.7L126.6,35.2L129.0,31.8L131.4,30.9L126.4,30.0ZM143.9,17.7L145.7,18.0L145.2,15.9L142.6,16.7L141.2,18.6L142.5,19.1ZM166.9,239.3L170.8,240.6L172.2,239.3L175.3,238.2L178.0,235.8L177.5,233.8L178.6,232.4L178.0,231.4L178.6,229.3L176.9,226.7L177.0,222.5L175.8,222.6L176.0,224.0L175.1,224.2L166.2,222.9L166.1,226.4L162.2,229.9L163.4,236.1ZM215.3,227.6L216.8,226.9L220.7,222.7L230.0,219.8L233.3,213.1L232.8,210.2L234.1,203.6L233.5,200.5L232.5,199.3L230.0,199.0L227.7,200.4L226.4,205.7L222.4,212.4L219.0,221.5L215.4,224.2L212.0,225.6L209.8,225.6L209.4,226.8ZM232.8,194.5L235.7,195.3L238.1,192.3L241.3,191.7L245.3,189.6L246.9,187.7L247.2,182.7L248.6,180.1L246.2,178.8L244.3,183.0L241.5,183.3L236.0,185.7L233.7,188.7L232.1,193.3ZM246.0,178.7L246.1,177.0L245.3,176.8L244.2,179.2ZM397.7,54.9L395.9,57.7L394.6,62.2L383.7,74.7L382.8,79.1L377.2,88.6L378.7,91.0L377.2,100.4L378.0,102.7L378.5,112.8L375.8,118.7L375.8,120.3L382.5,124.7L385.9,131.6L384.2,142.1L381.9,147.5L378.3,154.0L369.8,164.0L366.9,170.8L365.3,172.0L362.8,176.4L359.2,179.2L355.4,185.0L351.0,189.1L333.4,198.9L326.1,207.2L323.9,208.6L318.2,216.4L298.6,224.9L297.5,226.1L287.6,227.8L281.3,229.9L275.9,229.8L269.5,230.9L265.4,232.7L262.1,239.5L257.5,242.6L252.9,257.2L249.2,263.2L249.0,264.0L398.0,264.0L398.0,51.8Z",
+    ports:[["Tenerife",147,210.5,-4,17,"end"],["Fuerteventura",233.4,209,7,8,"start"],["Madeira",122.8,36,9,3.5,"start"],["Lanzarote",244.6,190.4,9,0,"start"],["Gran Canaria",176.9,224,9,9,"start"],["La Palma",93.6,201.6,-9,3.5,"end"]],
+    route:[
+      [[147,210.5],[156.7,213.4],[171.8,211],[201.6,204],[226.4,198.2],[236.5,196.8],[240.5,200],[238.5,205.5],[233.4,209]],
+      [[233.4,209],[238.5,205.5],[240.5,200],[236.5,196.8],[228,194],[214,172],[184,122],[153,76],[122.8,36]],
+      [[122.8,36],[150.3,65.3],[184.9,101.8],[219.5,138.2],[243.7,163.7],[254,174.6],[256.8,178.8],[256.5,183.7],[253.6,187.8],[244.6,190.4]],
+      [[244.6,190.4],[240.9,193.9],[236.5,196.3],[226,200],[206,211],[188,220],[176.9,224]],
+      [[176.9,224],[178.4,217],[170,207],[153,199.5],[130,197],[110,199],[93.6,201.6]],
+      [[93.6,201.6],[110,196],[130,193.5],[148,197],[156,204],[147,210.5]]
+    ]};
+})();
+
+/* ===== főoldali kiemelés: csoportos út és csomagajánlatok ===== */
+const GRPSHIP='img/beagyazott-5088331b0854.jpg';
+const PKGS=[
+  {id:"seaview",rib:"Repülős csomag",list:["Repülőjegy, 20 kg-os poggyász, transzferek","1 éjszaka máltai szállodában","Erkélyes kabin EasyDrink italcsomaggal"],price:c=>`<b>${c.pkg.price.replace(/ Ft.*/," Ft")}-tól</b>repülővel együtt`},
+  {id:"orchestra",rib:"Repülős csomag",list:["Repülőjegy, 23 kg-os poggyász, transzferek","Szállodai elhelyezés","Tengerre néző erkélyes kabin"],price:c=>`<b>${pfmt(c.pkgFrom)}</b>repülővel együtt`},
+  {id:"toscana",rib:"Italcsomaggal",list:["Balkonos kabin","MyDrinks italcsomag","Kötelező szervizdíj az árban"],price:c=>`<b>${eur(cruiseMin(c))}</b>${ftl(cruiseMin(c))}`}
+];
+function openPkg(c,cabin,dep){
+  selectCruise(c);const s=c.sailings.find(x=>x.dep===dep);if(s)state.sailing=s;if(cabin)state.cabin=cabin;renderDetail();
+  history.replaceState(null,"","#"+c.id);$("hajout").scrollIntoView({behavior:calm()});
+}
+function renderGroups(){
+  const g=CRUISES.find(c=>c.group), F=$("grpFeat"), L=$("grpList");F.innerHTML="";L.innerHTML="";
+  if(g){const s=g.sailings[0],a=document.createElement("a");a.className="gfeat";a.href="#"+g.id;
+    a.innerHTML=`<div class="gimg"><img src="${GRPSHIP}" alt="Az MSC Euribia a tengeren" loading="lazy"><span class="ny-ribbon">Magyar csoportkísérővel</span><span class="nights">${g.nights} éj</span></div>
+      <div class="gbody"><h3>Kanári-szigetek és Madeira</h3>
+      <p class="gwhen"><b>${longDate(s)}</b> · indulás Budapestről</p>
+      <p class="gisl">${g.ports.join(", ")} · ${g.ship}</p>
+      <ul class="glist"><li>Repülőjegy Budapestről</li><li>Transzfer</li><li>Magyar csoportkísérő</li><li>Teljes ellátás a hajón</li><li>Borravaló és kikötői illeték</li><li>1 éjszaka szállás Tenerifén</li></ul>
+      <div class="gprices">${g.cabins.map(k=>`<span>${k.name}<b>${eur(kPrice(k,s))}/fő</b>${ftl(kPrice(k,s))}</span>`).join("")}</div>
+      <div class="gfoot"><span class="gdep">${g.depText||""}</span><span class="cgo">Megnézem</span></div></div>`;
+    a.onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();openPkg(g)};F.appendChild(a)}
+  PKGS.forEach(p=>{const c=CRUISES.find(x=>x.id===p.id);if(!c||!c.pkg)return;const s=c.sailings.find(x=>x.dep===c.pkg.dep);if(!s)return;
+    const a=document.createElement("a");a.className="ccard";a.href="#"+c.id;
+    a.innerHTML=`<div class="cimg"><img src="${cover(c,760,475)}" alt="" loading="lazy"><span class="ny-ribbon">${p.rib}</span><span class="nights">${c.nights} éj</span></div>
+      <div class="cbody"><div class="ctitle">${routeName(c)}</div><div class="cdate">${longDate(s)}</div><div class="cship">Indulás: ${c.port} · ${c.ship}</div>
+      <ul class="gtick">${p.list.map(i=>`<li>${i}</li>`).join("")}</ul>
+      <div class="cfoot"><span class="cfrom">személyenként${p.price(c)}</span><span class="cgo">Megnézem</span></div></div>`;
+    a.onclick=e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();openPkg(c,c.pkg.cabin,c.pkg.dep)};L.appendChild(a)});
+  $("grpSub").hidden=!L.children.length;$("csoportos").hidden=!g&&!L.children.length;
+}
+
+dropPast();state.cruise=null;renderGroups();renderFilters();renderFamForm();fromHash(true);if(window.__nySetFrom)window.__nySetFrom();
 
 /* ===== hajóablak: a videó régióihoz igazodó felirat, belépéskor azonnal indul ===== */
 (function(){
